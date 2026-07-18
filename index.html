@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟิสิกส์ ม.5 | ฮาร์โมนิก + คลื่นกล เรียนง่าย ทำโจทย์เก่ง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        *{font-family:'Sarabun',sans-serif;}
+        :root{--p:#5B21B6;--s:#7C3AED;--a:#A78BFA;}
+        .glass{background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.4);border-radius:22px;}
+        .grad-bg{background:linear-gradient(135deg,#F5F3FF,#EDE9FE,#F0E7FF);background-attachment:fixed;}
+        .txt-grad{background:linear-gradient(90deg,#4C1D95,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .formula{font-family:'Times New Roman',serif;font-weight:600;color:#4C1D95;font-size:1.1em;}
+        .opt{border:2px solid transparent;transition:all .2s;}
+        .opt:hover:not(.picked){border-color:#8B5CF6;background:rgba(139,92,246,.06);}
+        .opt.picked{border-color:#7C3AED;background:rgba(124,58,237,.1);}
+        .opt.ok{border-color:#16A34A;background:rgba(22,163,74,.08);color:#166534;}
+        .opt.no{border-color:#DC2626;background:rgba(220,38,38,.08);color:#991B1B;}
+        .mn{max-height:0;overflow:hidden;transition:max-height .5s;}
+        .mn.on{max-height:2000px;}
+        .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;}
+    </style>
+</head>
+<body class="grad-bg min-h-screen">
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-10 left-10 w-72 h-72 rounded-full bg-purple-300/10 blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-indigo-300/10 blur-3xl"></div>
+    </div>
+
+    <header class="sticky top-0 z-40 glass rounded-none border-x-0 border-t-0 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-3">
+            <h1 class="text-xl md:text-2xl font-bold txt-grad"><i class="fa fa-flask mr-2"></i>ฟิสิกส์ ม.5 ฮาร์โมนิก + คลื่นกล</h1>
+            <div class="flex gap-2 flex-wrap">
+                <button id="tabContent" class="tabBtn active px-4 py-2 rounded-full bg-purple-700 text-white">📚 เนื้อหา + เทคนิคจำ</button>
+                <button id="tabQuiz" class="tabBtn px-4 py-2 rounded-full bg-white shadow">✏️ แบบทดสอบ (60 ข้อ)</button>
+                <button id="pdfBtn" class="px-4 py-2 rounded-full bg-red-600 text-white hover:bg-red-700"><i class="fa fa-file-pdf-o mr-1"></i>PDF</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 relative z-10" id="all">
+
+        <!-- ==================== ส่วนที่ 1 เนื้อหา + เทคนิคจำ ==================== -->
+        <section id="contentArea">
+            <div class="glass p-6 md:p-8 mb-8">
+                <h2 class="text-3xl font-bold txt-grad mb-2 text-center">📚 สรุปเนื้อหา + เทคนิคการจำให้ติดหัว</h2>
+                <p class="text-center text-gray-600 mb-6">เนื้อหาเยอะ แต่จัดกลุ่ม + มีท่องคำรัด + คีย์เวิร์ด จำได้ครบทุกสูตร ไม่สับสนแน่นอน</p>
+
+                <!-- ==== กลุ่ม ฮาร์โมนิก ==== -->
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4 flex items-center gap-2"><span class="w-1.5 h-8 bg-gradient-to-b from-purple-700 to-purple-400 rounded"></span>🔹 การเคลื่อนที่แบบฮาร์โมนิกอย่างง่าย</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">✅ นิยาม (คีย์เวิร์ด)</h4>
+                            <p>แรงคืนตัวแปรผันตรงกับการกระจัด แต่ทิศ<strong>ตรงข้าม</strong>เสมอ</p>
+                            <p class="formula text-center my-2 text-xl">F = -k x</p>
+                            <p class="text-sm text-gray-600">👉 <strong>คีย์จำ:</strong> ลบ = ทิศตรงข้าม, k = คงที่, x = ไกลแค่ไหน</p>
+                        </div>
+                        <div class="p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">📏 ปริมาณพื้นฐาน (สูตรต้องมี)</h4>
+                            <ul class="space-y-1">
+                                <li>• ความถี่เชิงมุม: <span class="formula">ω = 2πf = 2π/T</span></li>
+                                <li>• การกระจัด: <span class="formula">x = A sin(ωt+φ)</span> หรือ <span class="formula">x = A cos(ωt+φ)</span></li>
+                                <li>• ความเร็ว: <span class="formula">v = ±ω√(A²-x²)</span> → สูงสุด <span class="formula">vₘ = ωA</span></li>
+                                <li>• ความเร่ง: <span class="formula">a = -ω²x</span> → สูงสุด <span class="formula">aₘ = ω²A</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-yellow-50 rounded-2xl border border-yellow-200 mb-6">
+                        <h4 class="font-bold text-lg mb-2">🧠 ท่องคำรัดฮาร์โมนิก (ร้องตามได้เลย)</h4>
+                        <p class="text-lg leading-8">
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 1</span>
+                            <strong>สมดุล → เร็วสุด / ไกลสุด → เร่งสุด</strong><br>
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 2</span>
+                            <strong>v ไปตาม ωA / a ไปตาม ω²A / ที่ไหน x เป็น 0 → a เป็น 0</strong><br>
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 3</span>
+                            <strong>พลังงานรวม ½kA² / ไม่ขึ้นกับเวลา / คงที่เสมอ</strong>
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-5 bg-white rounded-2xl shadow border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">🌀 มวลติดสปริง</h4>
+                            <p class="formula text-center text-xl">T = 2π √(m / k)</p>
+                            <p class="text-sm mt-2">💡 <strong>เทคนิค:</strong> T มาก → m มาก / k น้อย (สปริงอ่อน)</p>
+                            <p class="text-sm text-gray-600">❌ ไม่เกี่ยว: A, g</p>
+                        </div>
+                        <div class="p-5 bg-white rounded-2xl shadow border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">🔔 ลูกตุ้มอย่างง่าย</h4>
+                            <p class="formula text-center text-xl">T = 2π √(L / g)</p>
+                            <p class="text-sm mt-2">💡 <strong>เทคนิค:</strong> T มาก → L ยาว / g น้อย (ดวงจันทร์)</p>
+                            <p class="text-sm text-gray-600">❌ ไม่เกี่ยว: m, A</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-red-50 rounded-2xl border border-red-200 mb-6">
+                        <h4 class="font-bold text-lg mb-2">⚠️ วิธีสังเกตเทียบ 1,000,000% ไม่ให้สับสน สปริง vs ลูกตุ้ม</h4>
+                        <table class="w-full text-sm">
+                            <tr class="border-b"><th class="p-2 text-left">สิ่งที่เปลี่ยน</th><th class="p-2">คาบสปริง T=2π√(m/k)</th><th class="p-2">คาบลูกตุ้ม T=2π√(L/g)</th></tr>
+                            <tr class="border-b"><td class="p-2">เพิ่มมวล m เป็น 2 เท่า</td><td class="p-2 text-center text-green-700 font-bold">T เป็น √2 ≈ 1.41 เท่า</td><td class="p-2 text-center text-red-700 font-bold">ไม่เปลี่ยน (ไม่มี m ในสูตร!)</td></tr>
+                            <tr class="border-b"><td class="p-2">เพิ่ม L เป็น 4 เท่า</td><td class="p-2 text-center text-red-700 font-bold">ไม่เกี่ยวข้อง</td><td class="p-2 text-center text-green-700 font-bold">T เป็น 2 เท่า</td></tr>
+                            <tr class="border-b"><td class="p-2">เพิ่ม A เป็น 2 เท่า</td><td class="p-2 text-center">ไม่เปลี่ยน</td><td class="p-2 text-center">ไม่เปลี่ยน</td></tr>
+                            <tr><td class="p-2">ขึ้นไปบนดวงจันทร์ g ÷ 6</td><td class="p-2 text-center">ไม่เปลี่ยน</td><td class="p-2 text-center text-green-700 font-bold">T เป็น √6 ≈ 2.45 เท่า</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="p-5 bg-blue-50 rounded-2xl border border-blue-200">
+                        <h4 class="font-bold text-lg mb-2">🎯 การสั่นพ้อง (จุดที่ออกสอบบ่อย)</h4>
+                        <p><strong>เกิดเมื่อ:</strong> ความถี่แรงภายนอก = ความถี่ธรรมชาติของวัตถุ</p>
+                        <p><strong>ผลที่ได้:</strong> แอมพลิจูดพุ่งสูงมาก อาจทำให้วัตถุแตกได้ (สะพานสั่นแตก, แก้วแตกจากเสียง)</p>
+                        <p class="text-sm mt-2">💡 <strong>คีย์จำ:</strong> <em>ตรงกัน → สั่นแรง → สั่นพ้อง</em></p>
+                    </div>
+                </div>
+
+                <!-- ==== กลุ่ม คลื่นกล ==== -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4 flex items-center gap-2"><span class="w-1.5 h-8 bg-gradient-to-b from-purple-700 to-purple-400 rounded"></span>🔹 คลื่นกล</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">🌊 นิยาม + ชนิด (คีย์เวิร์ด)</h4>
+                            <p class="mb-2">คลื่นกล = ถ่ายทอด<strong>พลังงาน</strong> ผ่าน<strong>ตัวกลาง</strong> อนุภาคไม่ไปกับคลื่น ❌ผ่านสุญญากาศไม่ได้</p>
+                            <p><strong>ตามขวาง:</strong> สั่นตั้งฉาก → คลื่นน้ำ, บนเชือก, แสง</p>
+                            <p><strong>ตามยาว:</strong> สั่นขนาน → <strong>เสียง</strong> (ออกสอบบ่อยสุด)</p>
+                        </div>
+                        <div class="p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">📐 สูตรราชันย์ต้องมี</h4>
+                            <p class="formula text-center text-2xl my-3">v = f λ = λ / T</p>
+                            <p class="text-sm">💡 <strong>ท่อง:</strong> <em>วี = เอฟ คูณ ลัมดา</em> ใช้ได้ 90% โจทย์คลื่น</p>
+                            <p class="text-sm mt-2 text-gray-600">👉 กฎเหล็ก: <strong>f คงที่เสมอ</strong> ตราบใดแหล่งกำเนิดไม่เปลี่ยน แม้จะเปลี่ยนตัวกลาง</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-yellow-50 rounded-2xl border border-yellow-200 mb-6">
+                        <h4 class="font-bold text-lg mb-2">🧠 ท่องคำรัดคลื่น (จำได้ทันที)</h4>
+                        <p class="leading-8">
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 1</span>
+                            <strong>v ขึ้นกับแค่ตัวกลาง / f ขึ้นกับแค่แหล่งกำเนิด / λ ไปตาม v</strong><br>
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 2</span>
+                            <strong>เข้า v เร็ว → มุมใหญ่ / เข้า v ช้า → มุมเล็ก</strong> (กฎหักเห)<br>
+                            <span class="tag bg-yellow-200 text-yellow-900">ท่อง 3</span>
+                            <strong>เสริม nλ / หักล้าง n คี่ คูณ ครึ่งลัมดา</strong> (แทรกสอด)
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-5 bg-white rounded-2xl shadow border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">🪢 อัตราเร็วบนเชือก</h4>
+                            <p class="formula text-center text-xl">v = √( T / μ )</p>
+                            <p class="text-sm mt-2">T = แรงดึง, μ = มวล/ความยาว</p>
+                            <p>💡 <strong>จำ:</strong> ดึงแรง → เร็วขึ้น / เชือกหนัก → ช้าลง</p>
+                        </div>
+                        <div class="p-5 bg-white rounded-2xl shadow border border-purple-100">
+                            <h4 class="font-bold text-lg mb-2">🪞 กฎสะท้อนปลายเชือก</h4>
+                            <p>• <strong>ปลายตรึง:</strong> เฟส <span class="text-red-600 font-bold">กลับขั้ว 180°</span> (ยอดกลายเป็นท้อง)</p>
+                            <p>• <strong>ปลายอิสระ:</strong> เฟส <span class="text-green-600 font-bold">เหมือนเดิม</span></p>
+                            <p class="text-sm mt-1">💡 <strong>คีย์:</strong> ตรึง → ตรงข้าม / อิสระ → เอาไว้</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-green-50 rounded-2xl border border-green-200 mb-6">
+                        <h4 class="font-bold text-lg mb-2">🔀 4 พฤติกรรมคลื่น (ออกสอบทุกปี) + คีย์จำ</h4>
+                        <table class="w-full text-sm">
+                            <tr class="border-b"><th class="p-2 text-left">พฤติกรรม</th><th class="p-2 text-left">สังเกตอย่างไรให้ถูก 100%</th></tr>
+                            <tr class="border-b"><td class="p-2 font-semibold">สะท้อน</td><td class="p-2">✅ กระทบแล้ว <strong>เด้งกลับ</strong> มุมตก = มุมสะท้อน</td></tr>
+                            <tr class="border-b"><td class="p-2 font-semibold">หักเห</td><td class="p-2">✅ <strong>ผ่านเข้าไป</strong> ตัวกลางใหม่ → <strong>ทิศเบน</strong> ใช้กฎสเนลล์</td></tr>
+                            <tr class="border-b"><td class="p-2 font-semibold">แทรกสอด</td><td class="p-2">✅ <strong>2 คลื่นขึ้นมาชนกัน</strong> → ได้เสริม/หักล้าง ต้องมี 2 แหล่ง</td></tr>
+                            <tr><td class="p-2 font-semibold">เลี้ยวเบน</td><td class="p-2">✅ <strong>ผ่านช่อง/รอบขอบ</strong> แผ่ออก → ช่องเล็ก = เลี้ยวชัด</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="p-5 bg-red-50 rounded-2xl border border-red-200">
+                        <h4 class="font-bold text-lg mb-2">⚠️ วิธีสังเกตเทียบ 1,000,000% ไม่สับสน แทรกสอดเสริม vs หักล้าง</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="p-3 bg-white rounded-xl">
+                                <p class="font-bold text-green-700 mb-1">✅ เสริมสมบูรณ์ → ได้เสียงดังสุด / สูงสุด</p>
+                                <p class="formula">Δx = n λ</p>
+                                <p class="text-sm">n = 0, 1, 2, 3, ... (จำนวนเต็มทุกตัว)</p>
+                                <p class="text-xs text-gray-500 mt-1">💡 เต็ม n → เสริม</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl">
+                                <p class="font-bold text-red-700 mb-1">❌ หักล้างสมบูรณ์ → เสียงเงียบ / เป็น 0</p>
+                                <p class="formula">Δx = (n + ½) λ</p>
+                                <p class="text-sm">n = 0, 1, 2, 3, ... (มีเศษครึ่งเสมอ)</p>
+                                <p class="text-xs text-gray-500 mt-1">💡 มี 1/2 ติด → หักล้าง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl">
+                    <h4 class="font-bold text-xl mb-3 text-center">🏁 สรุปสูตรก่อนทำโจทย์ (ท่องให้ได้)</h4>
+                    <div class="grid md:grid-cols-2 gap-3">
+                        <div>ฮาร์โมนิก: F=-kx, vₘ=ωA, aₘ=ω²A, T<sub>สปริง</sub>=2π√(m/k), T<sub>ลูกตุ้ม</sub>=2π√(L/g)</div>
+                        <div>คลื่นกล: v=fλ, v<sub>เชือก</sub>=√(T/μ), เสริม nλ, หักล้าง (n+½)λ, f คงที่</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ส่วนที่ 2 แบบทดสอบ 60 ข้อ ==================== -->
+        <section id="quizArea" class="hidden">
+            <div class="glass p-6 md:p-8">
+                <h2 class="text-3xl font-bold txt-grad mb-4 text-center">✏️ แบบทดสอบ ครบ 60 ข้อ</h2>
+                <p class="text-center text-gray-600 mb-6">เลือกคำตอบ → เฉลย + วิธีคิดทันที → กดถัดไป ทำทีละข้อจนครบ</p>
+
+                <div class="flex justify-center gap-3 mb-6 flex-wrap">
+                    <button class="setBtn active px-5 py-2 rounded-full bg-purple-700 text-white" data-set="0">ชุดที่ 1 ฮาร์โมนิก (30 ข้อ)</button>
+                    <button class="setBtn px-5 py-2 rounded-full bg-white shadow" data-set="1">ชุดที่ 2 คลื่นกล (30 ข้อ)</button>
+                </div>
+
+                <div class="flex justify-between items-center mb-4">
+                    <div id="progress" class="font-semibold text-purple-800">ข้อ 1 / 30</div>
+                    <div id="score" class="font-semibold text-green-700">คะแนน: 0</div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-6"><div id="bar" class="bg-purple-600 h-2 rounded-full" style="width:3%"></div></div>
+
+                <div id="qBox" class="p-6 bg-white rounded-2xl shadow min-h-[300px]"></div>
+
+                <div class="flex justify-between mt-6">
+                    <button id="prevBtn" class="px-5 py-2 rounded-full bg-gray-200 hover:bg-gray-300 disabled:opacity-40">⬅️ ย้อนกลับ</button>
+                    <button id="nextBtn" class="px-5 py-2 rounded-full bg-purple-700 text-white hover:bg-purple-800">ถัดไป ➡️</button>
+                </div>
+
+                <div id="resultBox" class="hidden mt-8 p-8 text-center bg-gradient-to-br from-purple-100 to-indigo-100 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-3">🎉 ทำครบทุกข้อแล้ว!</h3>
+                    <p id="finalScore" class="text-5xl font-bold txt-grad my-3"></p>
+                    <p id="finalText" class="text-gray-700 mb-4"></p>
+                    <button id="resetBtn" class="px-6 py-3 rounded-full bg-purple-700 text-white">🔄 เริ่มใหม่</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-10 py-6 text-center text-gray-600 text-sm">จัดทำเพื่อการศึกษาฟิสิกส์ ม.5 | เนื้อหาครบ โจทย์ครบ จำง่าย ทำได้จริง</footer>
+
+<script>
+/* ============ แท็บหลัก ============ */
+document.querySelectorAll('.tabBtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+        document.querySelectorAll('.tabBtn').forEach(x=>{x.classList.remove('active','bg-purple-700','text-white');x.classList.add('bg-white','shadow')});
+        b.classList.add('active','bg-purple-700','text-white');b.classList.remove('bg-white','shadow');
+        if(b.id==='tabContent'){contentArea.classList.remove('hidden');quizArea.classList.add('hidden');}
+        else{contentArea.classList.add('hidden');quizArea.classList.remove('hidden');}
+    });
+});
+
+/* ============ ข้อมูลโจทย์ 60 ข้อเต็ม ============ */
+const S = [
+/* --- ชุด 1 ฮาร์โมนิก 30 ข้อ --- */
+[
+{q:"ข้อ 1. x = 0.08 cos(10πt + π/4) ม. ข้อใดถูก",o:["ก. T=0.1 วินาที","ข. vₘ=0.8π ม./วินาที","ค. A=0.16 ม.","ง. aₘ=0.8π²"],a:1,sol:"A=0.08, ω=10π → vₘ=ωA=0.8π ✅ ตอบ ข"},
+{q:"ข้อ 2. m=0.5 กก. T=0.628 วิ → ต้องการ T=0.314 วิ ใช้ m=?",o:["ก. 0.125 กก.","ข. 0.25 กก.","ค. 1 กก.","ง. 2 กก."],a:0,sol:"T∝√m → Tครึ่ง → m÷4 = 0.125 ✅ ตอบ ก"},
+{q:"ข้อ 3. ลูกตุ้ม L=1 ม. T=2 วิ → ต้องการ T=4 วิ L=?",o:["ก. 2 ม.","ข. 3 ม.","ค. 4 ม.","ง. 5 ม."],a:2,sol:"T∝√L → T×2 → L×4 = 4 ม. ✅ ตอบ ค"},
+{q:"ข้อ 4. A=0.1 ม. ω=10 → v ที่ x=0.05 ม.",o:["ก. 0.5","ข. 0.87","ค. 1.0","ง. 0.75"],a:1,sol:"v=10√(0.01-0.0025)=0.87 ✅ ตอบ ข"},
+{q:"ข้อ 5. ข้อใดถูกเกี่ยวกับฮาร์โมนิก",o:["ก. F ขนาดคงที่","ข. F ทิศตรงข้าม x เสมอ","ค. v คงที่","ง. a สูงสุดที่สมดุล"],a:1,sol:"F=-kx → ลบ = ทิศตรงข้าม ✅ ตอบ ข"},
+{q:"ข้อ 6. k=100 น./ม. m=2 กก. A=0.05 ม. → Eₚ สูงสุด",o:["ก. 0.125 จูล","ข. 0.25","ค. 1.25","ง. 2.5"],a:0,sol:"½×100×0.05²=0.125 ✅ ตอบ ก"},
+{q:"ข้อ 7. ผ่านจุดสมดุล อะไรเป็น 0",o:["ก. v","ข. Eₖ","ค. a","ง. E"],a:2,sol:"x=0 → a=-ω²x=0 ✅ ตอบ ค"},
+{q:"ข้อ 8. A=0.2 ม. aₘ=20 → ω=?",o:["ก. 10","ข. 14.14","ค. 20","ง. 40"],a:0,sol:"ω=√(20/0.2)=10 ✅ ตอบ ก"},
+{q:"ข้อ 9. ลูกตุ้มบนดวงจันทร์ (gน้อย) T จะ",o:["ก. สั้นลง","ข. ยาวขึ้น","ค. เท่าเดิม","ง. ไม่แน่นอน"],a:1,sol:"T∝1/√g → gน้อย → Tมาก ✅ ตอบ ข"},
+{q:"ข้อ 10. การสั่นพ้องเกิดเมื่อ",o:["ก. fนอก > fธรรมชาติ","ข. fนอก < fธรรมชาติ","ค. fนอก = fธรรมชาติ","ง. แรงมาก"],a:2,sol:"ตรงกันถึงจะพ้อง ✅ ตอบ ค"},
+{q:"ข้อ 11. f=2 Hz → T=?",o:["ก. 0.2","ข. 0.5","ค. 1","ง. 2"],a:1,sol:"T=1/2=0.5 ✅ ตอบ ข"},
+{q:"ข้อ 12. k=100 m=1 A=0.1 → Eรวม",o:["ก. 0.1","ข. 0.5","ค. 1","ง. 5"],a:1,sol:"½×100×0.1²=0.5 ✅ ตอบ ข"},
+{q:"ข้อ 13. ระหว่างสั่น อะไรคงที่",o:["ก. x","ข. v","ค. Eₖ","ง. Eรวม"],a:3,sol:"อนุรักษ์พลังงาน → Eรวมคงที่ ✅ ตอบ ง"},
+{q:"ข้อ 14. ω=10 A=0.1 → v ที่ x=0.05",o:["ก. 0.5","ข. 0.87","ค. 1","ง. 1.5"],a:1,sol:"=10√(0.0075)=0.87 ✅ ตอบ ข"},
+{q:"ข้อ 15. เพิ่ม A เป็น 2 เท่า (มุมเล็ก) T ของลูกตุ้ม",o:["ก. ×2","ข. ÷2","ค. ×4","ง. ไม่เปลี่ยน"],a:3,sol:"Tไม่เกี่ยวกับA ✅ ตอบ ง"},
+{q:"ข้อ 16. ω×2 Aคงที่ → vₘ เป็นกี่เท่า",o:["ก. 1","ข. 2","ค. 4","ง. ½"],a:1,sol:"vₘ=ωA → ×2 ✅ ตอบ ข"},
+{q:"ข้อ 17. m=0.5 k=200 → T≈",o:["ก. 0.1","ข. 0.314","ค. 0.628","ง. 1"],a:1,sol:"2π√(0.5/200)=0.1π≈0.314 ✅ ตอบ ข"},
+{q:"ข้อ 18. m เหลือ ¼ → T เหลือ",o:["ก. ¼","ข. ½","ค. 2 เท่า","ง. 4 เท่า"],a:1,sol:"√¼=½ ✅ ตอบ ข"},
+{q:"ข้อ 19. เริ่มที่สมดุล ใช้สมการรูป",o:["ก. sin","ข. cos","ค. tan","ง. exp"],a:0,sol:"t=0 → x=0 ใช้ sin ✅ ตอบ ก"},
+{q:"ข้อ 20. เริ่มปล่อยที่จุดไกลสุด ใช้รูป",o:["ก. sin","ข. cos","ค. tan","ง. ln"],a:1,sol:"t=0 → x=A ใช้ cos ✅ ตอบ ข"},
+{q:"ข้อ 21. x=0.2 sin(5t+π/6) → A=?",o:["ก. 0.1","ข. 0.2","ค. 0.3","ง. 0.4"],a:1,sol:"A=0.2 ✅ ตอบ ข"},
+{q:"ข้อ 22. จากข้อ 21 f≈",o:["ก. 0.8 Hz","ข. 1.6","ค. 5","ง. 10"],a:0,sol:"5/(2π)≈0.8 ✅ ตอบ ก"},
+{q:"ข้อ 23. A×10 → aₘ เป็นกี่เท่า",o:["ก. 1","ข. 10","ค. 100","ง. 1/10"],a:1,sol:"aₘ∝A → ×10 ✅ ตอบ ข"},
+{q:"ข้อ 24. ลูกตุ้ม ข้อใดถูก",o:["ก. Tขึ้นกับmมาก","ข. Tไม่ขึ้นกับm","ค. Tขึ้นกับA","ง. Tไม่ขึ้นกับL"],a:1,sol:"สูตรไม่มีm ✅ ตอบ ข"},
+{q:"ข้อ 25. L×9 → T เป็นกี่เท่า",o:["ก. 3","ข. 6","ค. 9","ง. 81"],a:0,sol:"√9=3 ✅ ตอบ ก"},
+{q:"ข้อ 26. แรงคืนตัว ทำงาน 1 รอบเต็มได้",o:["ก. มากสุด","ข. น้อยสุด","ค. 0","ง. ไม่รู้"],a:2,sol:"กลับจุดเดิม → งาน=0 ✅ ตอบ ค"},
+{q:"ข้อ 27. Eₖ=Eₚ เกิดที่ x=?",o:["ก. A","ข. A/2","ค. A/√2","ง. 0"],a:2,sol:"½k(A²-x²)=½kx² → x=A/√2 ✅ ตอบ ค"},
+{q:"ข้อ 28. k=50 m=0.5 A=0.2 → vₘ",o:["ก. 1","ข. 2","ค. 3","ง. 4"],a:1,sol:"ω=10 → 10×0.2=2 ✅ ตอบ ข"},
+{q:"ข้อ 29. ข้อใดไม่ใช่การสั่นพ้อง",o:["ก. Aสูงมาก","ข. fตรงกัน","ค. อาจแตกได้","ง. เกิดได้ทุกf"],a:3,sol:"ต้องfตรงกันเท่านั้น ✅ ตอบ ง"},
+{q:"ข้อ 30. สั่นพ้อง → อะไรสูงมาก",o:["ก. m","ข. A","ค. k","ง. g"],a:1,sol:"แอมพลิจูดพุ่งสูง ✅ ตอบ ข"}
+],
+/* --- ชุด 2 คลื่นกล 30 ข้อ --- */
+[
+{q:"ข้อ 1. f=100 Hz v=340 → λ=?",o:["ก. 1.7","ข. 3.4","ค. 34","ง. 0.34"],a:1,sol:"340/100=3.4 ✅ ตอบ ข"},
+{q:"ข้อ 2. อะไรเป็นคลื่นตามขวาง",o:["ก. เสียง","ข. คลื่นน้ำผิว","ค. P-wave","ง. เสียงในท่อ"],a:1,sol:"น้ำผิว=ตามขวาง ✅ ตอบ ข"},
+{q:"ข้อ 3. อะไรเป็นคลื่นตามยาวแน่นอน",o:["ก. แสง","ข. บนเชือก","ค. เสียง","ง. วิทยุ"],a:2,sol:"เสียง=ตามยาว ✅ ตอบ ค"},
+{q:"ข้อ 4. เปลี่ยนตัวกลาง อะไรคงที่",o:["ก. v","ข. λ","ค. f","ง. ทิศ"],a:2,sol:"fกำหนดจากแหล่ง ✅ ตอบ ค"},
+{q:"ข้อ 5. เชือก L=10 m=0.4 T=160 → v=?",o:["ก. 20","ข. 40","ค. 80","ง. 160"],a:1,sol:"μ=0.04 → √(160/0.04)=40 ✅ ตอบ ข"},
+{q:"ข้อ 6. สะท้อนปลายตรง → เฟส",o:["ก. เหมือนเดิม","ข. เปลี่ยน 180°","ค. λ×2","ง. f÷2"],a:1,sol:"ตรึง→กลับขั้ว ✅ ตอบ ข"},
+{q:"ข้อ 7. แทรกสอดเสริม Δx=?",o:["ก. nλ","ข. (n+½)λ","ค. λ/4","ง. 3λ/4"],a:0,sol:"nλ → เสริม ✅ ตอบ ก"},
+{q:"ข้อ 8. หักล้าง Δx=?",o:["ก. nλ","ข. (n+½)λ","ค. 2nλ","ง. nλ/2"],a:1,sol:"มี½ติด → หักล้าง ✅ ตอบ ข"},
+{q:"ข้อ 9. คลื่นแผ่ออกรอบขอบ เรียก",o:["ก. สะท้อน","ข. หักเห","ค. เลี้ยวเบน","ง. แทรกสอด"],a:2,sol:"นิยามเลี้ยวเบน ✅ ตอบ ค"},
+{q:"ข้อ 10. vเสียงในอากาศ ขึ้นกับอะไรหลัก",o:["ก. f","ข. อุณหภูมิ","ค. ความดัง","ง. λ"],a:1,sol:"อุณหภูมิสูง→เร็ว ✅ ตอบ ข"},
+{q:"ข้อ 11. น้ำ v=150 f=300 → λ=?",o:["ก. 0.5","ข. 2","ค. 5","ง. 45000"],a:0,sol:"150/300=0.5 ✅ ตอบ ก"},
+{q:"ข้อ 12. f×2 ตัวกลางเดิม → λ",o:["ก. ×2","ข. ÷2","ค. คงที่","ง. ×4"],a:1,sol:"vคงที่ → λ∝1/f ✅ ตอบ ข"},
+{q:"ข้อ 13. อากาศ→น้ำ ข้อใดผิด",o:["ก. fคงที่","ข. vเพิ่ม","ค. λเพิ่ม","ง. fเพิ่ม"],a:3,sol:"fไม่เปลี่ยน ✅ ตอบ ง"},
+{q:"ข้อ 14. แรงดึงเชือก ×4 → v",o:["ก. 1","ข. ×2","ค. ×4","ง. ×16"],a:1,sol:"√4=2 ✅ ตอบ ข"},
+{q:"ข้อ 15. λ=2 T=0.2 → v=?",o:["ก. 0.4","ข. 2","ค. 10","ง. 40"],a:2,sol:"2/0.2=10 ✅ ตอบ ค"},
+{q:"ข้อ 16. คลื่นนิ่ง L=2 ม. 3 ปฏิโหนด → λ=?",o:["ก. 1","ข. 2","ค. 3","ง. 4"],a:1,sol:"3ปฏิโหนด=2ส่วน → λ=L=2 ✅ ตอบ ข"},
+{q:"ข้อ 17. จากข้อ 16 v=40 → f=?",o:["ก. 10","ข. 20","ค. 40","ง. 80"],a:1,sol:"40/2=20 ✅ ตอบ ข"},
+{q:"ข้อ 18. v×2 → λ เป็นกี่เท่า (fคงที่)",o:["ก. 1","ข. 2","ค. 4","ง. ½"],a:1,sol:"λ∝v → ×2 ✅ ตอบ ข"},
+{q:"ข้อ 19. กฎสะท้อน",o:["ก. i=r","ข. i=θ2","ค. sinคงที่","ง. vคงที่"],a:0,sol:"มุมตก=มุมสะท้อน ✅ ตอบ ก"},
+{q:"ข้อ 20. vช้า→vเร็ว มุมหักเห",o:["ก. เล็กลง","ข. ใหญ่ขึ้น","ค. เท่าเดิม","ง. 90เสมอ"],a:1,sol:"vเพิ่ม→มุมใหญ่ ✅ ตอบ ข"},
+{q:"ข้อ 21. vเร็ว→vช้า มุมหักเห",o:["ก. ใหญ่","ข. เล็ก","ค. เท่า","ง. 0"],a:1,sol:"vลด→มุมเล็ก ✅ ตอบ ข"},
+{q:"ข้อ 22. เลี้ยวเบนชัดเมื่อ",o:["ก. ช่องกว้างมาก","ข. ช่อง≈λหรือน้อยกว่า","ค. fสูงมาก","ง. vมาก"],a:1,sol:"ช่องเล็กเท่าλ → ชัด ✅ ตอบ ข"},
+{q:"ข้อ 23. μ÷16 → v",o:["ก. ×4","ข. ×16","ค. ÷4","ง. เท่าเดิม"],a:0,sol:"√16=4 ✅ ตอบ ก"},
+{q:"ข้อ 24. จุด x=0 ตลอดเวลา ในคลื่นนิ่ง เรียก",o:["ก. ปฏิโหนด","ข. โหนด","ค. ยอด","ง. ท้อง"],a:1,sol:"นิยามโหนด ✅ ตอบ ข"},
+{q:"ข้อ 25. 2 คลื่นชนกันแล้ว →",o:["ก. หายไป","ข. ไปต่อเหมือนเดิม","ค. เปลี่ยนf","ง. เปลี่ยนAตลอด"],a:1,sol:"หลักซ้อนทับ ไม่ทำลายกัน ✅ ตอบ ข"},
+{q:"ข้อ 26. ได้ยินดังค่อยสลับ เรียก",o:["ก. สั่นพ้อง","ข. บีต","ค. เลี้ยวเบน","ง. หักเห"],a:1,sol:"นิยามบีต ✅ ตอบ ข"},
+{q:"ข้อ 27. f1=256 f2=260 → fบีต=?",o:["ก. 2","ข. 4","ค. 516","ง. 258"],a:1,sol:"|260-256|=4 ✅ ตอบ ข"},
+{q:"ข้อ 28. ข้อใดผิดเกี่ยวกับคลื่นกล",o:["ก. สะท้อนได้","ข. หักเหได้","ค. ผ่านสุญญากาศได้","ง. แทรกสอดได้"],a:2,sol:"ต้องมีตัวกลาง → สุญญากาศไม่ได้ ✅ ตอบ ค"},
+{q:"ข้อ 29. v=300 λ=0.5 → f=?",o:["ก. 150","ข. 300","ค. 600","ง. 1200"],a:2,sol:"300/0.5=600 ✅ ตอบ ค"},
+{q:"ข้อ 30. vคลื่นกล กำหนดโดย",o:["ก. f","ข. ตัวกลางเท่านั้น","ค. A","ง. สุญญากาศเร็วสุด"],a:1,sol:"vขึ้นกับแค่ตัวกลาง ✅ ตอบ ข"}
+]
+];
+
+/* ============ ตัวแปรควบคุม ============ */
+let set=0, idx=0, score=0, answered=S.map(s=>s.map(()=>({picked:-1,done:false})));
+
+/* ============ เปลี่ยนชุด ============ */
+document.querySelectorAll('.setBtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+        document.querySelectorAll('.setBtn').forEach(x=>{x.classList.remove('active','bg-purple-700','text-white');x.classList.add('bg-white','shadow')});
+        b.classList.add('active','bg-purple-700','text-white');b.classList.remove('bg-white','shadow');
+        set=+b.dataset.set; idx=0; render(); resultBox.classList.add('hidden'); qBox.classList.remove('hidden');
+        document.getElementById('nextBtn').textContent='ถัดไป ➡️';
+    });
+});
+
+/* ============ แสดงข้อ ============ */
+function render(){
+    const q = S[set][idx];
+    const st = answered[set][idx];
+    progress.textContent = `ข้อ ${idx+1} / ${S[set].length}`;
+    score.textContent = `คะแนน: ${score}`;
+    bar.style.width = ((idx+1)/S[set].length*100)+'%';
+    let html = `<p class="text-lg font-semibold mb-4">${q.q}</p><div class="grid md:grid-cols-2 gap-3 mb-4">`;
+    q.o.forEach((t,i)=>{
+        let cls='opt';
+        if(st.done){
+            if(i===q.a) cls+=' ok';
+            else if(i===st.picked) cls+=' no';
+        } else if(i===st.picked) cls+=' picked';
+        html += `<button class="opt ${cls} p-3 rounded-xl text-left" data-i="${i}" ${st.done?'disabled':''}>${t}</button>`;
+    });
+    html += `</div>`;
+    if(st.done){
+        html += `<div class="p-4 rounded-xl ${st.picked===q.a?'bg-green-50 border border-green-200':'bg-red-50 border border-red-200'}">
+            <p class="font-bold mb-1">${st.picked===q.a?'✅ ตอบถูก':'❌ ตอบผิด'} → คำตอบที่ถูก: ${q.o[q.a]}</p>
+            <p class="text-gray-700">💡 ${q.sol}</p></div>`;
+    }
+    qBox.innerHTML = html;
+    qBox.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',pick));
+    prevBtn.disabled = idx===0;
+    if(idx===S[set].length-1 && answered[set].every(x=>x.done)){
+        nextBtn.textContent='ดูผลรวม 🎯';
+    } else {
+        nextBtn.textContent = idx===S[set].length-1 ? 'เสร็จสิ้น ✅' : 'ถัดไป ➡️';
+    }
+}
+
+/* ============ เลือกตอบ ============ */
+function pick(e){
+    const i = +e.currentTarget.dataset.i;
+    const q = S[set][idx];
+    const st = answered[set][idx];
+    if(st.done) return;
+    st.picked = i; st.done = true;
+    if(i===q.a) score++;
+    render();
+}
+
+/* ============ ปุ่มถัดไป / ย้อน ============ */
+prevBtn.onclick=()=>{if(idx>0){idx--;render();}};
+nextBtn.onclick=()=>{
+    if(idx===S[set].length-1 && answered[set].every(x=>x.done)){
+        showResult(); return;
+    }
+    if(idx<S[set].length-1){idx++;render();}
+    else alert('กรุณาตอบให้ครบทุกข้อก่อนนะครับ');
+};
+resetBtn.onclick=()=>{
+    score=0; answered=S.map(s=>s.map(()=>({picked:-1,done:false}))); idx=0;
+    resultBox.classList.add('hidden'); qBox.classList.remove('hidden'); render();
+};
+
+function showResult(){
+    qBox.classList.add('hidden');
+    resultBox.classList.remove('hidden');
+    const total = S[set].length;
+    const pct = Math.round(score/total*100);
+    finalScore.textContent = `${score} / ${total} (${pct}%)`;
+    let msg='';
+    if(pct>=80) msg='🏆 เยี่ยมมาก! เข้าใจดีเยี่ยม';
+    else if(pct>=60) msg='👍 ดีมาก! อ่านซ้ำนิดหน่อยจะเก่งเลย';
+    else if(pct>=40) msg='📖 พอใช้ได้ กลับไปอ่านเนื้อหา+ท่องคำรัดอีกครั้ง';
+    else msg='💪 ต้องเพิ่มอีกนะ! เริ่มจากท่องสูตร+คำรัดให้ได้ก่อน';
+    finalText.textContent = msg;
+}
+
+/* ============ PDF ============ */
+pdfBtn.onclick=()=>html2pdf().set({margin:8,filename:'ฟิสิกส์_ม5_ฮาร์โมนิก_คลื่นกล.pdf',html2canvas:{scale:2,useCORS:true},jsPDF:{format:'a4'}}).from(all).save();
+
+render();
+</script>
+</body>
+</html>
